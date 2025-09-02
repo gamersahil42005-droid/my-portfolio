@@ -1,0 +1,385 @@
+.skills-container {
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.skills-container::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(64, 224, 208, 0.05) 0%, rgba(0, 206, 209, 0.03) 100%);
+  animation: rotate 30s linear infinite;
+  z-index: 0;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.skill-category {
+  background: rgba(26, 26, 26, 0.8);
+  border: 1px solid #333;
+  border-radius: 15px;
+  padding: 2rem;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.skill-category:hover {
+  transform: translateY(-5px);
+  border-color: #40E0D0;
+  box-shadow: 0 15px 40px rgba(64, 224, 208, 0.2);
+}
+
+.skill-category::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #40E0D0, #00CED1);
+  border-radius: 15px 15px 0 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.skill-category:hover::before {
+  opacity: 1;
+}
+
+.category-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+  position: relative;
+}
+
+.category-title::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(45deg, #40E0D0, #00CED1);
+  border-radius: 2px;
+}
+
+.skills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.skill-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: rgba(10, 10, 10, 0.5);
+  border-radius: 10px;
+  border: 1px solid #333;
+  transition: all 0.3s ease;
+}
+
+.skill-item:hover {
+  border-color: #40E0D0;
+  background: rgba(64, 224, 208, 0.05);
+  transform: translateX(5px);
+}
+
+.skill-icon {
+  font-size: 1.8rem;
+  min-width: 50px;
+  text-align: center;
+  filter: drop-shadow(0 0 10px currentColor);
+}
+
+.skill-info {
+  flex: 1;
+}
+
+.skill-info h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 0.5rem;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.progress-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress {
+  height: 100%;
+  border-radius: 4px;
+  position: relative;
+  transition: width 1s ease;
+}
+
+.progress::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.progress-text {
+  font-size: 0.9rem;
+  color: #a0a0a0;
+  font-weight: 600;
+  font-family: 'JetBrains Mono', monospace;
+  min-width: 40px;
+  text-align: right;
+}
+
+.skills-cta {
+  text-align: center;
+  margin-top: 4rem;
+  padding: 2rem;
+  background: rgba(26, 26, 26, 0.8);
+  border: 1px solid #333;
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+}
+
+.skills-cta p {
+  font-size: 1.2rem;
+  color: #a0a0a0;
+  margin-bottom: 1.5rem;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.skills-cta .btn {
+  font-size: 1.1rem;
+  padding: 1rem 2.5rem;
+}
+
+/* Terminal-style animations */
+.skill-category {
+  position: relative;
+  overflow: hidden;
+}
+
+.skill-category::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(64, 224, 208, 0.1), transparent);
+  transition: left 0.5s ease;
+}
+
+.skill-category:hover::after {
+  left: 100%;
+}
+
+/* Responsive Design */
+@media (max-width: 991.98px) {
+  .skills-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .skill-category {
+    padding: 1.5rem;
+  }
+
+  .category-title {
+    font-size: 1.3rem;
+  }
+
+  .skill-item {
+    padding: 1rem;
+  }
+
+  .skill-icon {
+    font-size: 1.6rem;
+  }
+
+  .skills-cta {
+    margin-top: 3rem;
+    padding: 1.5rem;
+  }
+
+  .skills-cta p {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .skills-grid {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  .skill-category {
+    padding: 1.2rem;
+  }
+
+  .category-title {
+    font-size: 1.2rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .skill-item {
+    padding: 0.8rem;
+    gap: 0.8rem;
+  }
+
+  .skill-icon {
+    font-size: 1.4rem;
+    min-width: 40px;
+  }
+
+  .skill-info h4 {
+    font-size: 1rem;
+  }
+
+  .progress-container {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  .progress-text {
+    text-align: center;
+    font-size: 0.85rem;
+  }
+
+  .progress-bar {
+    height: 6px;
+  }
+
+  .skills-cta {
+    margin-top: 2.5rem;
+    padding: 1.2rem;
+  }
+
+  .skills-cta p {
+    font-size: 1rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .skills-cta .btn {
+    font-size: 1rem;
+    padding: 0.8rem 2rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .skill-item {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.6rem;
+    padding: 1rem 0.8rem;
+  }
+
+  .skill-icon {
+    min-width: auto;
+    font-size: 1.6rem;
+  }
+
+  .skill-info h4 {
+    font-size: 0.95rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .progress-container {
+    gap: 0.3rem;
+  }
+
+  .progress-text {
+    font-size: 0.8rem;
+  }
+
+  .category-title {
+    font-size: 1.1rem;
+  }
+
+  .skills-cta {
+    padding: 1rem;
+  }
+
+  .skills-cta p {
+    font-size: 0.9rem;
+  }
+
+  .skills-cta .btn {
+    font-size: 0.9rem;
+    padding: 0.7rem 1.5rem;
+  }
+}
+
+/* Matrix background effect - DISABLED */
+/* .skills-container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    linear-gradient(90deg, transparent 98%, rgba(64, 224, 208, 0.05) 100%),
+    linear-gradient(0deg, transparent 98%, rgba(64, 224, 208, 0.05) 100%);
+  background-size: 80px 80px;
+  animation: matrix 20s linear infinite;
+  z-index: 0;
+  opacity: 0.2;
+}
+
+@keyframes matrix {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(80px, 80px); }
+} */
+
+/* Glow effects for skill items */
+.skill-item:hover .skill-icon {
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  0%, 100% { 
+    filter: drop-shadow(0 0 10px currentColor);
+  }
+  50% { 
+    filter: drop-shadow(0 0 20px currentColor), drop-shadow(0 0 30px currentColor);
+  }
+} 
